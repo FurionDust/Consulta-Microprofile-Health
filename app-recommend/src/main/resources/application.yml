@@ -1,0 +1,23 @@
+server:
+  port: 9090
+spring:
+  ai:
+    openai:
+      api-key: xxyyzz
+      base-url: http://localhost:8080
+      chat:
+        options:
+          model: llama-3.2-3b-instruct-q4_k_m.gguf
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+  endpoint:
+    health:
+      probes:
+        enabled: true
+    prometheus:
+      enabled: true

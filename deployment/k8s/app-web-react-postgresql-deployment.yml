@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-web-react
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-web-react
+  template:
+    metadata:
+      labels:
+        app: app-web-react
+    spec:
+      containers:
+        - name: app-web-react
+          image: furiondust/app-web-react:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-web-react-service
+spec:
+  type: ClusterIP
+  selector:
+    app: app-web-react
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

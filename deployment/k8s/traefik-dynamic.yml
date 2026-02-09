@@ -1,0 +1,46 @@
+http:
+  routers:
+    web:
+      rule: "PathPrefix(`/`)"
+      service: web
+      entryPoints:
+        - http
+
+    books:
+      rule: "PathPrefix(`/books`)"
+      service: books
+      entryPoints:
+        - http
+
+    authors:
+      rule: "PathPrefix(`/authors`)"
+      service: authors
+      entryPoints:
+        - http
+
+    customers:
+      rule: "PathPrefix(`/customers`)"
+      service: customers
+      entryPoints:
+        - http
+
+  services:
+    web:
+      loadBalancer:
+        servers:
+          - url: "http://app-web-react-service:8080"
+
+    books:
+      loadBalancer:
+        servers:
+          - url: "http://app-books-service:8080"
+
+    authors:
+      loadBalancer:
+        servers:
+          - url: "http://app-authors-service:8080"
+
+    customers:
+      loadBalancer:
+        servers:
+          - url: "http://app-customers-service:8090"

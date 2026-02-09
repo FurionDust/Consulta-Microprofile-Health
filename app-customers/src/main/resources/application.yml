@@ -1,0 +1,40 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: app-customers
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/distribuida
+    username: postgres
+    password: postgres
+
+  cloud:
+    consul:
+      host: consul
+      port: 8500
+      discovery:
+        tags:
+          - traefik.enable=true
+          - traefik.http.routers.customers.rule=PathPrefix(`/customers`)
+          - traefik.http.middlewares.customers-stripprefix.stripprefix.prefixes=/customers
+          - traefik.http.routers.customers.middlewares=customers-stripprefix
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,prometheus"
+
+  endpoint:
+    health:
+      probes:
+        enabled: true
+    prometheus:
+      enabled: true
+
+  prometheus:
+    metrics:
+      export:
+        enabled: true
